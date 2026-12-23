@@ -19,7 +19,8 @@ body{min-height:100vh;background:#000;color:#f7f7f7;font:15px/1.7 Manrope,system
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 50% 0%,#252525 0,transparent 42%),radial-gradient(ellipse at 50% 100%,#101010 0,transparent 45%),#000}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
 #dust,#spec{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#dust{z-index:0}#spec{z-index:3;mix-blend-mode:screen}
+#dust{z-index:0}
+#spec{z-index:3;mix-blend-mode:screen}
 .amb{position:fixed;width:75vmax;height:75vmax;border-radius:50%;pointer-events:none;filter:blur(35px);opacity:.16;will-change:transform}
 main{position:relative;z-index:1;width:min(1200px,100% - 44px);margin:auto}
 .topline{display:flex;align-items:center;justify-content:space-between;padding:26px 0 18px;border-bottom:1px solid var(--line);font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#aaa}
@@ -72,23 +73,15 @@ main{position:relative;z-index:1;width:min(1200px,100% - 44px);margin:auto}
 #music{padding:8vh 0 10vh}
 .music-card{padding:clamp(22px,4vw,42px)}
 .music-card h2{font:700 clamp(1.5rem,3.5vw,2.5rem) Unbounded,sans-serif;letter-spacing:-.05em;margin:0 0 10px}
-.music-note{color:#888;font-size:.88rem;margin:0 0 24px}
-#form{display:flex;gap:9px;max-width:720px}
-#q{flex:1;min-width:0;font:inherit;color:#fff;background:#000;border:1px solid #ffffff2b;border-radius:14px;padding:14px 17px;outline:none}
-#q:focus{border-color:#fff;box-shadow:0 0 0 3px #fff1}
-#form button{background:#fff;color:#050505;border-radius:14px;padding:12px 22px;font-weight:800}
-#status{display:block;color:#999;margin:14px 0;min-height:1.5em;font-size:.88rem}
-#list{display:grid;gap:9px}
-.track{display:flex;align-items:center;gap:13px;padding:11px;border:1px solid #ffffff16;border-radius:15px;background:#ffffff08;min-width:0}
-.track img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
-.track .meta{flex:1;min-width:0}
-.track b,.track small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.track small{color:#888}
-.track .actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.track button,.track a{font-size:.8rem;padding:8px 12px;border:1px solid #ffffff25;background:#fff;color:#050505;border-radius:10px}
-.track .yt{background:transparent;color:#fff}
-#preview{width:min(100%,620px);margin:14px auto 0;display:block}
-#preview audio{width:100%}
+.music-note{color:#aaa;font-size:.9rem;margin:0 0 20px}
+.site-track{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;border:1px solid #ffffff20;border-radius:16px;background:#ffffff08}
+.track-art{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#fff2,#333);font-size:22px;flex:none}
+.track-info{flex:1;min-width:150px}
+.track-info strong,.track-info span{display:block}
+.track-info span{color:#888;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.play-track{border:1px solid #fff;background:#fff;color:#050505;border-radius:999px;padding:11px 18px;font:11px var(--mono);letter-spacing:.12em;cursor:pointer}
+.play-track:hover{background:#ddd}
+#site-audio{display:block;width:100%;margin-top:14px}
 #links{padding:0 0 35px}
 .social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .social{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border:1px solid var(--line);border-radius:17px;color:#fff;text-decoration:none;background:linear-gradient(120deg,#ffffff0d,#ffffff03);transition:.25s}
@@ -99,28 +92,163 @@ main{position:relative;z-index:1;width:min(1200px,100% - 44px);margin:auto}
 footer{display:flex;justify-content:space-between;gap:15px;padding:22px 0 30px;border-top:1px solid var(--line);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#666}
 .rv{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:760px){main{width:calc(100% - 28px)}.topline{padding-top:19px}.hero-heading{align-items:start}.hero-heading .index{display:none}.profile-layout{grid-template-columns:1fr}.visual-card{min-height:360px}.stage{max-width:340px}.about-card{min-height:390px}.about-card h2{margin:42px 0 18px}#hero{padding-top:6vh}.social-grid{grid-template-columns:1fr}}
-@media(max-width:480px){.visual-card{min-height:310px;padding:15px}.stage{width:100%}.about-card{padding:25px}.track{align-items:flex-start}.track .actions{flex-direction:column}.track button,.track a{padding:7px 9px}.track img{width:46px;height:46px}#form{flex-direction:column}#form button{width:100%}footer{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){
+ main{width:calc(100% - 28px)}
+ .topline{padding-top:19px}
+ .hero-heading{align-items:start}
+ .hero-heading .index{display:none}
+ .profile-layout{grid-template-columns:1fr}
+ .visual-card{min-height:360px}
+ .stage{max-width:340px}
+ .about-card{min-height:390px}
+ .about-card h2{margin:42px 0 18px}
+ #hero{padding-top:6vh}
+ .social-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .visual-card{min-height:310px;padding:15px}
+ .stage{width:100%}
+ .about-card{padding:25px}
+ footer{flex-direction:column}
+}
+body[data-bg="void"]:before{background:radial-gradient(ellipse at 50% 50%,#20202a 0,transparent 48%),linear-gradient(135deg,#09090d,#000 65%)}
+body[data-bg="nebula"]:before{background:radial-gradient(ellipse at 18% 28%,#29204a 0,transparent 42%),radial-gradient(ellipse at 82% 70%,#173747 0,transparent 42%),#030308}
+body[data-bg="crimson"]:before{background:radial-gradient(ellipse at 50% 20%,#45151d 0,transparent 48%),radial-gradient(ellipse at 50% 100%,#17070b 0,transparent 50%),#030203}
+body[data-bg="matrix"]:before{background:repeating-linear-gradient(0deg,#07120b 0 2px,#020704 2px 5px)}
+body[data-bg="void"] #spec,body[data-bg="nebula"] #spec,body[data-bg="crimson"] #spec,body[data-bg="matrix"] #spec{opacity:.62}
+body[data-bg="nebula"] .amb{opacity:.28;filter:blur(55px)}
+body[data-bg="crimson"] .amb{filter:blur(48px);opacity:.23}
+body[data-bg="matrix"] .amb{opacity:.08}
+.customize-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;margin:18px 0 0;border:1px solid var(--line);border-radius:16px;background:#080808b8;backdrop-filter:blur(14px)}
+.customize-bar label{font:10px var(--mono);letter-spacing:.16em;color:#aaa;text-transform:uppercase}
+#background-choice{min-width:190px;padding:10px 13px;border:1px solid #ffffff35;border-radius:10px;background:#080808;color:#fff;font:12px var(--mono)}
+@media(max-width:480px){
+ .customize-bar{align-items:stretch}
+ .customize-bar label{width:100%}
+ #background-choice{width:100%}
+ .play-track{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
-<canvas id="dust" aria-hidden="true"></canvas><canvas id="spec" aria-hidden="true"></canvas>
+<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="spec" aria-hidden="true"></canvas>
 <div class="amb" data-depth=".12" style="top:-40vmax;left:-30vmax;background:radial-gradient(closest-side,#fff2,transparent)"></div>
 <div class="amb" data-depth="-.06" style="top:60vh;right:-45vmax;background:radial-gradient(closest-side,#fff1,transparent)"></div>
+
 <main>
-  <div class="topline"><span>NØXENS SHED / PERSONAL SPACE</span><span class="live">SYSTEM ONLINE</span></div>
+  <div class="topline">
+    <span>NØXENS SHED / PERSONAL SPACE</span>
+    <span class="live">SYSTEM ONLINE</span>
+  </div>
+
+  <div class="customize-bar">
+    <label for="background-choice">PROFILE BACKGROUND</label>
+    <select id="background-choice" aria-label="Choose background">
+      <option value="spectrance">Spectrance / Original</option>
+      <option value="void">Void / Deep Space</option>
+      <option value="nebula">Nebula / Cosmic</option>
+      <option value="crimson">Crimson / Dark Red</option>
+      <option value="matrix">Matrix / Digital Grid</option>
+    </select>
+  </div>
+
   <section id="hero">
-    <div class="hero-heading rv"><div><div class="eyebrow">VR CREATOR · COMMUNITY · DIGITAL WORLD</div><h1>NØXENS SHED</h1></div><div class="index">PROFILE / 001</div></div>
+    <div class="hero-heading rv">
+      <div>
+        <div class="eyebrow">VR CREATOR · COMMUNITY · DIGITAL WORLD</div>
+        <h1>NØXENS SHED</h1>
+      </div>
+      <div class="index">PROFILE / 001</div>
+    </div>
+
     <div class="profile-layout">
-      <div class="visual-card rv"><div class="stage"><div id="pfp"><img id="avatar" src="images/pfp.jpg" alt="NØXENS SHED profile picture"><div id="glare"></div></div></div><div class="pfp-tools"><button type="button" id="change-pfp">CHANGE PFP</button><input id="pfp-file" type="file" accept="image/*"><button type="button" id="reset-pfp">RESET</button></div><div class="pfp-hint">LOCAL PREVIEW · REPLACE images/pfp.jpg TO UPDATE THE LIVE SITE</div></div>
-      <article class="about-card rv"><div class="card-kicker"><span>01 / INTRODUCTION</span><span>@NOXENMAIN</span></div><div><h2>About<br>Me.</h2><p id="about-copy">Nøxens Shed is a VR creator and gaming community hub from @noxenmain. Come for the VR, stay for the people: hang out in the Discord and catch new clips on TikTok.</p><div class="about-tools"><button type="button" id="edit-about">EDIT TEXT</button><button type="button" id="copy-about">COPY TEXT</button></div><div class="about-editor" id="about-editor"><textarea id="about-input" aria-label="Edit About Me text"></textarea><div class="editor-actions"><button type="button" id="save-about">SAVE PREVIEW</button><button type="button" id="reset-about">RESET TEXT</button></div><div class="editor-note">SAVED IN THIS BROWSER ONLY. TO CHANGE THE LIVE SITE FOR EVERYONE, COPY YOUR TEXT AND UPDATE THE ABOUT-COPY PARAGRAPH IN index.html, THEN COMMIT IT TO GITHUB.</div></div></div><div class="about-meta"><span>BASED IN THE DIGITAL WORLD</span><strong>WELCOME IN ↗</strong></div></article>
+      <div class="visual-card rv">
+        <div class="stage">
+          <div id="pfp">
+            <img id="avatar" src="images/pfp.jpg" alt="NØXENS SHED profile picture">
+            <div id="glare"></div>
+          </div>
+        </div>
+        <div class="pfp-tools">
+          <button type="button" id="change-pfp">CHANGE PFP</button>
+          <input id="pfp-file" type="file" accept="image/*">
+          <button type="button" id="reset-pfp">RESET</button>
+        </div>
+        <div class="pfp-hint">LOCAL PREVIEW · REPLACE images/pfp.jpg TO UPDATE THE LIVE SITE</div>
+      </div>
+
+      <article class="about-card rv">
+        <div class="card-kicker">
+          <span>01 / INTRODUCTION</span>
+          <span>@NOXENMAIN</span>
+        </div>
+        <div>
+          <h2>About<br>Me.</h2>
+          <p id="about-copy">Nøxens Shed is a VR creator and gaming community hub from @noxenmain. Come for the VR, stay for the people: hang out in the Discord and catch new clips on TikTok.</p>
+          <div class="about-tools">
+            <button type="button" id="edit-about">EDIT TEXT</button>
+            <button type="button" id="copy-about">COPY TEXT</button>
+          </div>
+          <div class="about-editor" id="about-editor">
+            <textarea id="about-input" aria-label="Edit About Me text"></textarea>
+            <div class="editor-actions">
+              <button type="button" id="save-about">SAVE PREVIEW</button>
+              <button type="button" id="reset-about">RESET TEXT</button>
+            </div>
+            <div class="editor-note">SAVED IN THIS BROWSER ONLY. TO CHANGE THE LIVE SITE FOR EVERYONE, COPY YOUR TEXT AND UPDATE THE ABOUT-COPY PARAGRAPH IN index.html, THEN COMMIT IT TO GITHUB.</div>
+          </div>
+        </div>
+        <div class="about-meta">
+          <span>BASED IN THE DIGITAL WORLD</span>
+          <strong>WELCOME IN ↗</strong>
+        </div>
+      </article>
     </div>
   </section>
-  <section id="music"><div class="section-label">02 / SOUNDTRACK</div><div class="music-card rv"><h2>Find your frequency.</h2><p class="music-note">Search songs or artists without a YouTube ID or API key. Play available previews, or open YouTube to find the full track.</p><form id="form"><input id="q" type="search" placeholder="Search a song or artist…" aria-label="Song or artist" required><button type="submit">SEARCH ↗</button></form><div id="status" role="status" aria-live="polite"></div><div id="preview"></div><div id="list"></div></div></section>
-  <section id="links"><div class="section-label">03 / ELSEWHERE</div><div class="social-grid rv"><a class="social" href="https://discord.gg/D3ZpCNHcF" target="_blank" rel="noopener"><span>Discord<small>JOIN THE COMMUNITY</small></span><b>↗</b></a><a class="social" href="https://www.tiktok.com/@noxenmain?_r=1&_t=ZS-9CSStD7WtJC" target="_blank" rel="noopener"><span>TikTok<small>WATCH THE CLIPS</small></span><b>↗</b></a></div></section>
-  <footer><span>© NØXENS SHED</span><span>BUILT IN THE DARK · MADE TO STAND OUT</span></footer>
+
+  <section id="music">
+    <div class="section-label">02 / SOUNDTRACK</div>
+    <div class="music-card rv">
+      <h2>Official soundtrack.</h2>
+      <p class="music-note">The NØXENS SHED soundtrack plays directly from this website. No Spotify, no YouTube and no external music player.</p>
+      <div class="site-track">
+        <div class="track-art" aria-hidden="true">♫</div>
+        <div class="track-info">
+          <strong>NØXENS SHED — Zany (slowed)</strong>
+          <span>FULL TRACK · HOSTED ON THIS WEBSITE</span>
+        </div>
+        <button class="play-track" id="start-sound" type="button">▶ PLAY SOUNDTRACK</button>
+      </div>
+      <audio id="site-audio" controls preload="auto" playsinline src="soundtrack.mp3">
+        <source src="soundtrack.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+      <p id="audio-status" class="music-note" role="status" aria-live="polite">Press play to listen. Your browser may block automatic sound until you interact with the page.</p>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="section-label">03 / ELSEWHERE</div>
+    <div class="social-grid rv">
+      <a class="social" href="https://discord.gg/D3ZpCNHcF" target="_blank" rel="noopener">
+        <span>Discord<small>JOIN THE COMMUNITY</small></span><b>↗</b>
+      </a>
+      <a class="social" href="https://www.tiktok.com/@noxenmain?_r=1&_t=ZS-9CSStD7WtJC" target="_blank" rel="noopener">
+        <span>TikTok<small>WATCH THE CLIPS</small></span><b>↗</b>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© NØXENS SHED</span>
+    <span>BUILT IN THE DARK · MADE TO STAND OUT</span>
+  </footer>
 </main>
+
 <script>
 const $ = s => document.querySelector(s);
 const TAU = Math.PI * 2;
@@ -132,31 +260,55 @@ const aboutEditor = $('#about-editor');
 const aboutInput = $('#about-input');
 const defaultAbout = aboutCopy.textContent;
 const aboutStorageKey = 'noxens-about-preview-v1';
-try { const savedAbout = localStorage.getItem(aboutStorageKey); if (savedAbout) aboutCopy.textContent = savedAbout; } catch (_) {}
+
+try {
+  const savedAbout = localStorage.getItem(aboutStorageKey);
+  if (savedAbout) aboutCopy.textContent = savedAbout;
+} catch (_) {}
+
 $('#edit-about').addEventListener('click', () => {
   aboutInput.value = aboutCopy.textContent;
   aboutEditor.classList.toggle('open');
 });
+
 $('#save-about').addEventListener('click', () => {
   const value = aboutInput.value.trim();
-  if (!value) { alert('Please enter some About Me text first.'); return; }
+  if (!value) {
+    alert('Please enter some About Me text first.');
+    return;
+  }
   aboutCopy.textContent = value;
   try { localStorage.setItem(aboutStorageKey, value); } catch (_) {}
   aboutEditor.classList.remove('open');
 });
+
 $('#reset-about').addEventListener('click', () => {
   aboutCopy.textContent = defaultAbout;
   aboutInput.value = defaultAbout;
   try { localStorage.removeItem(aboutStorageKey); } catch (_) {}
 });
+
 $('#copy-about').addEventListener('click', async () => {
   const value = aboutCopy.textContent;
   try {
-    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
-    else { aboutInput.value = value; aboutInput.style.display = 'block'; aboutInput.focus(); aboutInput.select(); document.execCommand('copy'); aboutInput.style.display = ''; }
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      aboutInput.value = value;
+      aboutInput.style.display = 'block';
+      aboutInput.focus();
+      aboutInput.select();
+      document.execCommand('copy');
+      aboutInput.style.display = '';
+    }
     $('#copy-about').textContent = 'COPIED!';
     setTimeout(() => $('#copy-about').textContent = 'COPY TEXT', 1600);
-  } catch (_) { aboutInput.value = value; aboutEditor.classList.add('open'); aboutInput.focus(); aboutInput.select(); }
+  } catch (_) {
+    aboutInput.value = value;
+    aboutEditor.classList.add('open');
+    aboutInput.focus();
+    aboutInput.select();
+  }
 });
 
 // Profile image: upload a local preview here. To publish it for everyone, replace
@@ -164,21 +316,32 @@ $('#copy-about').addEventListener('click', async () => {
 const avatarImage = $('#avatar');
 const pfpPicker = $('#pfp-file');
 const savedPfpKey = 'noxens-pfp-preview-v1';
-try { const saved = localStorage.getItem(savedPfpKey); if (saved) avatarImage.src = saved; } catch (_) {}
+
+try {
+  const saved = localStorage.getItem(savedPfpKey);
+  if (saved) avatarImage.src = saved;
+} catch (_) {}
+
 $('#change-pfp').addEventListener('click', () => pfpPicker.click());
+
 $('#reset-pfp').addEventListener('click', () => {
   try { localStorage.removeItem(savedPfpKey); } catch (_) {}
   avatarImage.src = 'images/pfp.jpg';
   pfpPicker.value = '';
 });
+
 pfpPicker.addEventListener('change', () => {
   const file = pfpPicker.files && pfpPicker.files[0];
   if (!file || !file.type.startsWith('image/')) return;
+
   const reader = new FileReader();
   reader.onload = () => {
     avatarImage.src = reader.result;
-    try { localStorage.setItem(savedPfpKey, reader.result); }
-    catch (_) { alert('Preview loaded, but this image is too large to save in this browser. Replace images/pfp.jpg in GitHub to publish it.'); }
+    try {
+      localStorage.setItem(savedPfpKey, reader.result);
+    } catch (_) {
+      alert('Preview loaded, but this image is too large to save in this browser. Replace images/pfp.jpg in GitHub to publish it.');
+    }
   };
   reader.readAsDataURL(file);
 });
@@ -192,22 +355,36 @@ const revealObserver = new IntersectionObserver(entries => {
     }
   });
 }, {threshold:.12});
+
 document.querySelectorAll('.rv').forEach(el => revealObserver.observe(el));
 
-// Animated full-screen spectrum bubble, pointer response and click ripples
-const specCanvas = $('#spec'), dustCanvas = $('#dust');
-const specCtx = specCanvas.getContext('2d'), dustCtx = dustCanvas.getContext('2d');
-const stage = $('.stage'), pfp = $('#pfp'), hero = $('#hero');
+// Animated full-screen spectrum effect
+const specCanvas = $('#spec');
+const dustCanvas = $('#dust');
+const specCtx = specCanvas.getContext('2d');
+const dustCtx = dustCanvas.getContext('2d');
+const pfp = $('#pfp');
+const hero = $('#hero');
 const ambience = document.querySelectorAll('.amb');
-let width = innerWidth, height = innerHeight, dpr = 1;
+
+let width = innerWidth;
+let height = innerHeight;
+let dpr = 1;
 let pointer = {x:innerWidth*.5,y:innerHeight*.5};
-let energy = .25, phase = 0, last = 0, dots = [], particles = [];
-let tilt = {x:0,y:0}, dragging = false, dragOrigin = null;
+let energy = .25;
+let phase = 0;
+let last = 0;
+let dots = [];
+let tilt = {x:0,y:0};
+let dragging = false;
+let dragOrigin = null;
 const ripples = [];
 
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, 2);
-  width = innerWidth; height = innerHeight;
+  width = innerWidth;
+  height = innerHeight;
+
   [specCanvas,dustCanvas].forEach(canvas => {
     canvas.width = Math.round(width*dpr);
     canvas.height = Math.round(height*dpr);
@@ -215,174 +392,281 @@ function resize() {
     canvas.style.height = height+'px';
     canvas.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
   });
-  dots = Array.from({length:Math.min(180,Math.floor(width*height/6500))},()=>({
-    x:Math.random()*width,y:Math.random()*height,z:.2+Math.random()*.8,r:.4+Math.random()*1.4
-  }));
+
+  dots = Array.from(
+    {length:Math.min(180,Math.floor(width*height/6500))},
+    () => ({
+      x:Math.random()*width,
+      y:Math.random()*height,
+      z:.2+Math.random()*.8,
+      r:.4+Math.random()*1.4
+    })
+  );
 }
+
 function setPointer(x,y) {
-  const dx=x-pointer.x, dy=y-pointer.y;
+  const dx=x-pointer.x;
+  const dy=y-pointer.y;
   pointer={x,y};
   energy=Math.min(1,energy+Math.min(.35,Math.hypot(dx,dy)/500));
 }
-window.addEventListener('pointerup',()=>{dragging=false;pfp.classList.remove('grabbed');});
-window.addEventListener('blur',()=>{dragging=false;pfp.classList.remove('grabbed');});
+
+window.addEventListener('pointerup',()=>{
+  dragging=false;
+  pfp.classList.remove('grabbed');
+});
+
+window.addEventListener('blur',()=>{
+  dragging=false;
+  pfp.classList.remove('grabbed');
+});
+
 pfp.addEventListener('pointerdown',e=>{
-  dragging=true;dragOrigin={x:e.clientX,y:e.clientY};
+  dragging=true;
+  dragOrigin={x:e.clientX,y:e.clientY};
   pfp.classList.add('grabbed');
 });
+
 pfp.addEventListener('pointermove',e=>{
   if(!dragging||!dragOrigin)return;
-  const dx=e.clientX-dragOrigin.x,dy=e.clientY-dragOrigin.y;
+  const dx=e.clientX-dragOrigin.x;
+  const dy=e.clientY-dragOrigin.y;
   tilt.x=Math.max(-1,Math.min(1,dx/100));
   tilt.y=Math.max(-1,Math.min(1,dy/100));
 });
+
 pfp.addEventListener('click',()=>{
   energy=1;
   ripples.push({x:pointer.x,y:pointer.y,t:0});
 });
+
 function drawDust(t) {
   dustCtx.clearRect(0,0,width,height);
   for(const p of dots) {
     const y=(p.y-t*.008*p.z+height*2)%height;
     dustCtx.fillStyle=`rgba(255,255,255,${.10+p.z*.32})`;
-    dustCtx.beginPath();dustCtx.arc(p.x+Math.sin(t/2600+p.y)*8,y,p.r*p.z,0,TAU);dustCtx.fill();
+    dustCtx.beginPath();
+    dustCtx.arc(p.x+Math.sin(t/2600+p.y)*8,y,p.r*p.z,0,TAU);
+    dustCtx.fill();
   }
 }
+
 function drawSpectrum(dt) {
-  // Autonomous, full-screen VR spectrance: a moving spectral tunnel and wireframe horizon.
-  // It is deliberately independent of the cursor.
+  // Autonomous, full-screen VR spectrance.
+  // This animation is independent of the cursor.
   energy += (.30-energy)*dt*.18;
   phase += dt*.72;
-  const cx=width*.5, cy=height*.48;
+
+  const cx=width*.5;
+  const cy=height*.48;
   specCtx.clearRect(0,0,width,height);
   specCtx.save();
   specCtx.globalCompositeOperation='lighter';
+
   const maxR=Math.hypot(width,height)*.72;
   const pulse=1+Math.sin(phase*1.4)*.035;
+
   const halo=specCtx.createRadialGradient(cx,cy,10,cx,cy,maxR*.85);
   halo.addColorStop(0,'rgba(255,255,255,.045)');
   halo.addColorStop(.32,'rgba(220,230,255,.025)');
   halo.addColorStop(1,'rgba(255,255,255,0)');
-  specCtx.fillStyle=halo;specCtx.fillRect(0,0,width,height);
+  specCtx.fillStyle=halo;
+  specCtx.fillRect(0,0,width,height);
 
-  // Deep concentric portal rings receding into the scene.
+  // Deep concentric portal rings
   for(let layer=0;layer<22;layer++){
     const z=((layer/22+phase*.095)%1);
     const perspective=.12+z*z*1.55;
     const rx=Math.min(width,height)*.12*perspective*pulse;
     const ry=rx*(.48+Math.sin(phase*.3)*.025);
+
     specCtx.beginPath();
     specCtx.ellipse(cx,cy,rx,ry,0,0,TAU);
-    specCtx.strokeStyle=layer%3===0?'rgba(255,255,255,.34)':'rgba(210,220,240,.13)';
+    specCtx.strokeStyle=layer%3===0
+      ? 'rgba(255,255,255,.34)'
+      : 'rgba(210,220,240,.13)';
     specCtx.lineWidth=layer%3===0?1.35:0.7;
     specCtx.globalAlpha=.2+z*.55;
     specCtx.stroke();
   }
 
-  // Radial energy filaments, flowing toward the viewer like a VR tunnel.
+  // Radial energy filaments
   for(let ray=0;ray<96;ray++){
     const angle=ray/96*TAU+phase*.018;
     const inner=18+((ray%7)*2);
     const outer=maxR*(.65+.16*Math.sin(phase*.55+ray*.7));
     const wobble=Math.sin(phase*1.8+ray*.31)*18;
+
     specCtx.beginPath();
-    specCtx.moveTo(cx+Math.cos(angle)*inner,cy+Math.sin(angle)*inner*.55);
-    specCtx.quadraticCurveTo(cx+Math.cos(angle+.07)*outer*.52+wobble,cy+Math.sin(angle+.07)*outer*.30, cx+Math.cos(angle)*outer,cy+Math.sin(angle)*outer*.55);
-    specCtx.strokeStyle=ray%4===0?'rgba(255,255,255,.42)':'rgba(200,210,230,.12)';
+    specCtx.moveTo(
+      cx+Math.cos(angle)*inner,
+      cy+Math.sin(angle)*inner*.55
+    );
+    specCtx.quadraticCurveTo(
+      cx+Math.cos(angle+.07)*outer*.52+wobble,
+      cy+Math.sin(angle+.07)*outer*.30,
+      cx+Math.cos(angle)*outer,
+      cy+Math.sin(angle)*outer*.55
+    );
+    specCtx.strokeStyle=ray%4===0
+      ? 'rgba(255,255,255,.42)'
+      : 'rgba(200,210,230,.12)';
     specCtx.lineWidth=ray%4===0?1.1:.55;
     specCtx.globalAlpha=.18+.16*(.5+.5*Math.sin(phase*2+ray));
     specCtx.stroke();
   }
 
-  // Perspective grid floor, with animated scanlines moving toward the horizon.
+  // Perspective grid floor
   const horizon=cy+height*.12;
+
   for(let line=0;line<24;line++){
     const f=((line/24+phase*.13)%1);
     const y=horizon+Math.pow(f,2.1)*height*.72;
-    specCtx.beginPath();specCtx.moveTo(0,y);specCtx.lineTo(width,y);
-    specCtx.strokeStyle='rgba(255,255,255,.13)';specCtx.lineWidth=.7;specCtx.globalAlpha=.12+f*.28;specCtx.stroke();
-  }
-  for(let col=-16;col<=16;col++){
-    specCtx.beginPath();specCtx.moveTo(cx+col*3,horizon);specCtx.lineTo(cx+col*width*.075,height);
-    specCtx.strokeStyle='rgba(255,255,255,.12)';specCtx.lineWidth=.65;specCtx.globalAlpha=.22;specCtx.stroke();
+    specCtx.beginPath();
+    specCtx.moveTo(0,y);
+    specCtx.lineTo(width,y);
+    specCtx.strokeStyle='rgba(255,255,255,.13)';
+    specCtx.lineWidth=.7;
+    specCtx.globalAlpha=.12+f*.28;
+    specCtx.stroke();
   }
 
-  // Bright central portal bloom and drifting glints.
-  const core=specCtx.createRadialGradient(cx,cy,0,cx,cy,Math.min(width,height)*.23);
-  core.addColorStop(0,'rgba(255,255,255,.13)');core.addColorStop(.25,'rgba(235,240,255,.055)');core.addColorStop(1,'rgba(255,255,255,0)');
-  specCtx.globalAlpha=1;specCtx.fillStyle=core;specCtx.fillRect(0,0,width,height);
+  for(let col=-16;col<=16;col++){
+    specCtx.beginPath();
+    specCtx.moveTo(cx+col*3,horizon);
+    specCtx.lineTo(cx+col*width*.075,height);
+    specCtx.strokeStyle='rgba(255,255,255,.12)';
+    specCtx.lineWidth=.65;
+    specCtx.globalAlpha=.22;
+    specCtx.stroke();
+  }
+
+  // Central portal bloom and drifting glints
+  const core=specCtx.createRadialGradient(
+    cx,cy,0,cx,cy,Math.min(width,height)*.23
+  );
+  core.addColorStop(0,'rgba(255,255,255,.13)');
+  core.addColorStop(.25,'rgba(235,240,255,.055)');
+  core.addColorStop(1,'rgba(255,255,255,0)');
+  specCtx.globalAlpha=1;
+  specCtx.fillStyle=core;
+  specCtx.fillRect(0,0,width,height);
+
   for(let i=0;i<90;i++){
     const a=i*2.399+phase*.14;
     const radius=((i*37+phase*80)%(maxR*.75));
     const x=cx+Math.cos(a)*radius;
     const y=cy+Math.sin(a)*radius*.56;
+
     specCtx.globalAlpha=.16+.4*(.5+.5*Math.sin(phase*2+i));
-    specCtx.fillStyle='#fff';specCtx.beginPath();specCtx.arc(x,y,.5+(i%4)*.35,0,TAU);specCtx.fill();
+    specCtx.fillStyle='#fff';
+    specCtx.beginPath();
+    specCtx.arc(x,y,.5+(i%4)*.35,0,TAU);
+    specCtx.fill();
   }
+
   specCtx.restore();
 }
+
 function animate(t) {
-  const dt=Math.min((t-last)/1000,.04)||.016;last=t;
-  drawDust(t);drawSpectrum(dt);
-  if(!dragging){ tilt.x*=.96; tilt.y*=.96; }
+  const dt=Math.min((t-last)/1000,.04)||.016;
+  last=t;
+
+  drawDust(t);
+  drawSpectrum(dt);
+
+  if(!dragging){
+    tilt.x*=.96;
+    tilt.y*=.96;
+  }
+
   pfp.style.transform=`rotateX(${-tilt.y*10}deg) rotateY(${tilt.x*10}deg)`;
+
   if(!calm){
-    ambience.forEach(el=>el.style.transform=`translate3d(0,${scrollY*Number(el.dataset.depth)}px,0)`);
+    ambience.forEach(el=>{
+      el.style.transform=`translate3d(0,${scrollY*Number(el.dataset.depth)}px,0)`;
+    });
+
     const scroll=Math.min(scrollY,innerHeight);
     hero.style.transform=`translate3d(0,${scroll*.16}px,0)`;
     hero.style.opacity=1-scroll/innerHeight*.85;
   }
+
   requestAnimationFrame(animate);
 }
-addEventListener('resize',resize,{passive:true});
-resize();requestAnimationFrame(animate);
 
-// Music search: iTunes public search endpoint (no API key / no YouTube ID).
-const form=$('#form'), queryInput=$('#q'), statusBox=$('#status'), list=$('#list'), preview=$('#preview');
-let currentAudio=null, searchController=null;
-function ytSearchUrl(term){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(term);}
-function makeTrack(track,term){
-  const card=document.createElement('article');card.className='track';
-  const art=document.createElement('img');art.src=track.artworkUrl100||'';art.alt='';art.loading='lazy';
-  const meta=document.createElement('div');meta.className='meta';
-  const title=document.createElement('b');title.textContent=track.trackName||'Unknown track';
-  const artist=document.createElement('small');artist.textContent=(track.artistName||'Unknown artist')+(track.collectionName?' · '+track.collectionName:'');
-  meta.append(title,artist);
-  const actions=document.createElement('div');actions.className='actions';
-  if(track.previewUrl){
-    const play=document.createElement('button');play.type='button';play.textContent='Play preview';
-    play.addEventListener('click',()=>{
-      if(currentAudio){currentAudio.pause();currentAudio=null;}
-      preview.replaceChildren();
-      const audio=document.createElement('audio');audio.controls=true;audio.autoplay=true;audio.src=track.previewUrl;
-      preview.append(audio);currentAudio=audio;
-      statusBox.textContent='Playing the available preview. Use “YouTube” to find the full song.';
-    });
-    actions.append(play);
+addEventListener('resize',resize,{passive:true});
+resize();
+requestAnimationFrame(animate);
+
+// Background preference is saved locally and restored on every visit.
+const bgChoice = $('#background-choice');
+const bgKey = 'noxens-background-v1';
+const allowedBackgrounds = [
+  'spectrance',
+  'void',
+  'nebula',
+  'crimson',
+  'matrix'
+];
+
+try {
+  const savedBg = localStorage.getItem(bgKey);
+  if (allowedBackgrounds.includes(savedBg)) {
+    document.body.dataset.bg = savedBg;
+    bgChoice.value = savedBg;
   }
-  const yt=document.createElement('a');yt.className='btn yt';yt.href=ytSearchUrl((track.trackName||term)+' '+(track.artistName||''));yt.target='_blank';yt.rel='noopener';yt.textContent='YouTube';
-  actions.append(yt);card.append(art,meta,actions);return card;
-}
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const term=queryInput.value.trim();if(!term)return;
-  if(searchController)searchController.abort();
-  searchController=new AbortController();
-  list.replaceChildren();preview.replaceChildren();statusBox.textContent='Searching songs…';
-  try{
-    const url='https://itunes.apple.com/search?term='+encodeURIComponent(term)+'&entity=song&limit=15';
-    const response=await fetch(url,{signal:searchController.signal});
-    if(!response.ok)throw new Error('Search service returned '+response.status);
-    const data=await response.json();
-    if(!data.results?.length){statusBox.textContent='No songs found. Try another title or artist.';return;}
-    data.results.forEach(track=>list.append(makeTrack(track,term)));
-    statusBox.textContent=`Found ${data.resultCount} results. Previews play here; YouTube opens the full-song search.`;
-  }catch(err){
-    if(err.name==='AbortError')return;
-    statusBox.textContent='Song search is temporarily unavailable. You can still search YouTube directly.';
-    const link=document.createElement('a');link.className='btn yt';link.href=ytSearchUrl(term);link.target='_blank';link.rel='noopener';link.textContent='Search YouTube for “'+term+'”';list.append(link);
+} catch (_) {}
+
+bgChoice.addEventListener('change', () => {
+  const value = allowedBackgrounds.includes(bgChoice.value)
+    ? bgChoice.value
+    : 'spectrance';
+
+  document.body.dataset.bg = value;
+
+  try {
+    localStorage.setItem(bgKey, value);
+  } catch (_) {}
+});
+
+// Website soundtrack: hosted MP3, no Spotify or YouTube.
+const siteAudio = $('#site-audio');
+const audioStatus = $('#audio-status');
+const startSound = $('#start-sound');
+
+siteAudio.addEventListener('play', () => {
+  startSound.textContent = 'Ⅱ PAUSE SOUNDTRACK';
+  audioStatus.textContent = 'Now playing on NØXENS SHED.';
+});
+
+siteAudio.addEventListener('pause', () => {
+  startSound.textContent = '▶ PLAY SOUNDTRACK';
+});
+
+startSound.addEventListener('click', async () => {
+  if (!siteAudio.paused) {
+    siteAudio.pause();
+    return;
+  }
+
+  try {
+    await siteAudio.play();
+  } catch (_) {
+    audioStatus.textContent = 'Playback could not start. Use the audio player controls to try again.';
+  }
+});
+
+// Try autoplay. Browsers may block it until the visitor interacts.
+window.addEventListener('load', async () => {
+  try {
+    await siteAudio.play();
+    audioStatus.textContent = 'Now playing on NØXENS SHED.';
+  } catch (_) {
+    audioStatus.textContent = 'Ready to play — tap PLAY SOUNDTRACK if your browser blocks autoplay.';
   }
 });
 </script>
 </body>
 </html>
+
