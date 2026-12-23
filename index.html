@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,8 +19,7 @@ body{min-height:100vh;background:#000;color:#f7f7f7;font:15px/1.7 Manrope,system
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 50% 0%,#252525 0,transparent 42%),radial-gradient(ellipse at 50% 100%,#101010 0,transparent 45%),#000}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
 #dust,#spec{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#dust{z-index:0}
-#spec{z-index:3;mix-blend-mode:screen}
+#dust{z-index:0}#spec{z-index:3;mix-blend-mode:screen}
 .amb{position:fixed;width:75vmax;height:75vmax;border-radius:50%;pointer-events:none;filter:blur(35px);opacity:.16;will-change:transform}
 main{position:relative;z-index:1;width:min(1200px,100% - 44px);margin:auto}
 .topline{display:flex;align-items:center;justify-content:space-between;padding:26px 0 18px;border-bottom:1px solid var(--line);font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#aaa}
@@ -45,6 +45,11 @@ main{position:relative;z-index:1;width:min(1200px,100% - 44px);margin:auto}
 #pfp img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;pointer-events:none;filter:contrast(1.06) saturate(.92)}
 #glare{position:absolute;inset:0;z-index:3;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--gx,35%) var(--gy,25%),#ffffff65,transparent 42%);box-shadow:inset 0 -25px 38px -20px #000,inset 0 8px 22px -12px #fff}
 #pfp.grabbed{animation:none;cursor:grabbing;box-shadow:0 0 0 2px #fff,0 0 90px #fff5}
+.pfp-tools{position:absolute;z-index:4;bottom:56px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.pfp-tools button{border:1px solid #ffffff55;background:#080808d9;color:#fff;border-radius:999px;padding:10px 16px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(14px);transition:.2s}
+.pfp-tools button:hover{background:#fff;color:#000;box-shadow:0 0 28px #fff4}
+.pfp-tools input{display:none}
+.pfp-hint{font:9px var(--mono);letter-spacing:.1em;color:#777;text-align:center;position:absolute;bottom:25px;left:0;right:0}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
 .about-card{padding:clamp(28px,4vw,54px);display:flex;flex-direction:column;justify-content:space-between;min-height:510px}
 .card-kicker{display:flex;justify-content:space-between;gap:12px;font:10px var(--mono);letter-spacing:.17em;color:#888;text-transform:uppercase}
@@ -53,6 +58,15 @@ main{position:relative;z-index:1;width:min(1200px,100% - 44px);margin:auto}
 .about-card p{max-width:43ch;color:#c4c4c9;font-size:clamp(1rem,1.4vw,1.14rem);line-height:1.95}
 .about-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:22px;margin-top:45px;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#888}
 .about-meta strong{font-weight:500;color:#eee}
+.about-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.about-tools button,.about-editor button{border:1px solid #ffffff45;background:#080808;color:#fff;border-radius:999px;padding:9px 14px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.about-tools button:hover,.about-editor button:hover{background:#fff;color:#000}
+.about-editor{display:none;margin-top:14px}
+.about-editor.open{display:block}
+.about-editor textarea{display:block;width:100%;min-height:130px;resize:vertical;background:#050505;color:#fff;border:1px solid #ffffff35;border-radius:12px;padding:13px;font:14px/1.7 Manrope,sans-serif;outline:none}
+.about-editor textarea:focus{border-color:#fff}
+.about-editor .editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.about-editor .editor-note{font:10px var(--mono);color:#888;margin-top:9px;line-height:1.6}
 .section-label{display:flex;align-items:center;gap:15px;margin:0 0 18px;font:10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#888}
 .section-label:after{content:"";height:1px;background:var(--line);flex:1}
 #music{padding:8vh 0 10vh}
@@ -85,125 +99,91 @@ main{position:relative;z-index:1;width:min(1200px,100% - 44px);margin:auto}
 footer{display:flex;justify-content:space-between;gap:15px;padding:22px 0 30px;border-top:1px solid var(--line);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#666}
 .rv{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:760px){
-main{width:calc(100% - 28px)}
-.topline{padding-top:19px}
-.hero-heading{align-items:start}
-.hero-heading .index{display:none}
-.profile-layout{grid-template-columns:1fr}
-.visual-card{min-height:360px}
-.stage{max-width:340px}
-.about-card{min-height:390px}
-.about-card h2{margin:42px 0 18px}
-#hero{padding-top:6vh}
-.social-grid{grid-template-columns:1fr}
-}
-@media(max-width:480px){
-.visual-card{min-height:310px;padding:15px}
-.stage{width:100%}
-.about-card{padding:25px}
-.track{align-items:flex-start}
-.track .actions{flex-direction:column}
-.track button,.track a{padding:7px 9px}
-.track img{width:46px;height:46px}
-#form{flex-direction:column}
-#form button{width:100%}
-footer{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+@media(max-width:760px){main{width:calc(100% - 28px)}.topline{padding-top:19px}.hero-heading{align-items:start}.hero-heading .index{display:none}.profile-layout{grid-template-columns:1fr}.visual-card{min-height:360px}.stage{max-width:340px}.about-card{min-height:390px}.about-card h2{margin:42px 0 18px}#hero{padding-top:6vh}.social-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.visual-card{min-height:310px;padding:15px}.stage{width:100%}.about-card{padding:25px}.track{align-items:flex-start}.track .actions{flex-direction:column}.track button,.track a{padding:7px 9px}.track img{width:46px;height:46px}#form{flex-direction:column}#form button{width:100%}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<canvas id="dust" aria-hidden="true"></canvas>
-<canvas id="spec" aria-hidden="true"></canvas>
+<canvas id="dust" aria-hidden="true"></canvas><canvas id="spec" aria-hidden="true"></canvas>
 <div class="amb" data-depth=".12" style="top:-40vmax;left:-30vmax;background:radial-gradient(closest-side,#fff2,transparent)"></div>
 <div class="amb" data-depth="-.06" style="top:60vh;right:-45vmax;background:radial-gradient(closest-side,#fff1,transparent)"></div>
-
 <main>
-  <div class="topline">
-    <span>NØXENS SHED / PERSONAL SPACE</span>
-    <span class="live">SYSTEM ONLINE</span>
-  </div>
-
+  <div class="topline"><span>NØXENS SHED / PERSONAL SPACE</span><span class="live">SYSTEM ONLINE</span></div>
   <section id="hero">
-    <div class="hero-heading rv">
-      <div>
-        <div class="eyebrow">VR CREATOR · COMMUNITY · DIGITAL WORLD</div>
-        <h1>NØXENS SHED</h1>
-      </div>
-      <div class="index">PROFILE / 001</div>
-    </div>
-
+    <div class="hero-heading rv"><div><div class="eyebrow">VR CREATOR · COMMUNITY · DIGITAL WORLD</div><h1>NØXENS SHED</h1></div><div class="index">PROFILE / 001</div></div>
     <div class="profile-layout">
-      <div class="visual-card rv">
-        <div class="stage">
-          <div id="pfp">
-            <img id="avatar" src="images/pfp.jpg" alt="NØXENS SHED profile picture">
-            <div id="glare"></div>
-          </div>
-        </div>
-      </div>
-
-      <article class="about-card rv">
-        <div class="card-kicker">
-          <span>01 / INTRODUCTION</span>
-          <span>@NOXENMAIN</span>
-        </div>
-        <div>
-          <h2>About<br>Me.</h2>
-          <p id="about-copy">Nøxens Shed is a VR creator and gaming community hub from @noxenmain. Come for the VR, stay for the people: hang out in the Discord and catch new clips on TikTok.</p>
-        </div>
-        <div class="about-meta">
-          <span>BASED IN THE DIGITAL WORLD</span>
-          <strong>WELCOME IN ↗</strong>
-        </div>
-      </article>
+      <div class="visual-card rv"><div class="stage"><div id="pfp"><img id="avatar" src="images/pfp.jpg" alt="NØXENS SHED profile picture"><div id="glare"></div></div></div><div class="pfp-tools"><button type="button" id="change-pfp">CHANGE PFP</button><input id="pfp-file" type="file" accept="image/*"><button type="button" id="reset-pfp">RESET</button></div><div class="pfp-hint">LOCAL PREVIEW · REPLACE images/pfp.jpg TO UPDATE THE LIVE SITE</div></div>
+      <article class="about-card rv"><div class="card-kicker"><span>01 / INTRODUCTION</span><span>@NOXENMAIN</span></div><div><h2>About<br>Me.</h2><p id="about-copy">Nøxens Shed is a VR creator and gaming community hub from @noxenmain. Come for the VR, stay for the people: hang out in the Discord and catch new clips on TikTok.</p><div class="about-tools"><button type="button" id="edit-about">EDIT TEXT</button><button type="button" id="copy-about">COPY TEXT</button></div><div class="about-editor" id="about-editor"><textarea id="about-input" aria-label="Edit About Me text"></textarea><div class="editor-actions"><button type="button" id="save-about">SAVE PREVIEW</button><button type="button" id="reset-about">RESET TEXT</button></div><div class="editor-note">SAVED IN THIS BROWSER ONLY. TO CHANGE THE LIVE SITE FOR EVERYONE, COPY YOUR TEXT AND UPDATE THE ABOUT-COPY PARAGRAPH IN index.html, THEN COMMIT IT TO GITHUB.</div></div></div><div class="about-meta"><span>BASED IN THE DIGITAL WORLD</span><strong>WELCOME IN ↗</strong></div></article>
     </div>
   </section>
-
-  <section id="music">
-    <div class="section-label">02 / SOUNDTRACK</div>
-    <div class="music-card rv">
-      <h2>Find your frequency.</h2>
-      <p class="music-note">Search songs or artists without a YouTube ID or API key. Play available previews, or open YouTube to find the full track.</p>
-      <form id="form">
-        <input id="q" type="search" placeholder="Search a song or artist…" aria-label="Song or artist" required>
-        <button type="submit">SEARCH ↗</button>
-      </form>
-      <div id="status" role="status" aria-live="polite"></div>
-      <div id="preview"></div>
-      <div id="list"></div>
-    </div>
-  </section>
-
-  <section id="links">
-    <div class="section-label">03 / ELSEWHERE</div>
-    <div class="social-grid rv">
-      <a class="social" href="https://discord.gg/D3ZpCNHcF" target="_blank" rel="noopener">
-        <span>Discord<small>JOIN THE COMMUNITY</small></span><b>↗</b>
-      </a>
-      <a class="social" href="https://www.tiktok.com/@noxenmain?_r=1&_t=ZS-9CSStD7WtJC" target="_blank" rel="noopener">
-        <span>TikTok<small>WATCH THE CLIPS</small></span><b>↗</b>
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <span>© NØXENS SHED</span>
-    <span>BUILT IN THE DARK · MADE TO STAND OUT</span>
-  </footer>
+  <section id="music"><div class="section-label">02 / SOUNDTRACK</div><div class="music-card rv"><h2>Find your frequency.</h2><p class="music-note">Search songs or artists without a YouTube ID or API key. Play available previews, or open YouTube to find the full track.</p><form id="form"><input id="q" type="search" placeholder="Search a song or artist…" aria-label="Song or artist" required><button type="submit">SEARCH ↗</button></form><div id="status" role="status" aria-live="polite"></div><div id="preview"></div><div id="list"></div></div></section>
+  <section id="links"><div class="section-label">03 / ELSEWHERE</div><div class="social-grid rv"><a class="social" href="https://discord.gg/D3ZpCNHcF" target="_blank" rel="noopener"><span>Discord<small>JOIN THE COMMUNITY</small></span><b>↗</b></a><a class="social" href="https://www.tiktok.com/@noxenmain?_r=1&_t=ZS-9CSStD7WtJC" target="_blank" rel="noopener"><span>TikTok<small>WATCH THE CLIPS</small></span><b>↗</b></a></div></section>
+  <footer><span>© NØXENS SHED</span><span>BUILT IN THE DARK · MADE TO STAND OUT</span></footer>
 </main>
-
 <script>
 const $ = s => document.querySelector(s);
 const TAU = Math.PI * 2;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// OWNER: replace images/pfp.jpg with your own image file. Edit the About Me paragraph above.
-// There are deliberately no public profile-editing controls or visitor-side localStorage settings.
+// About text editor: local preview, copy helper, and reset to original.
+const aboutCopy = $('#about-copy');
+const aboutEditor = $('#about-editor');
+const aboutInput = $('#about-input');
+const defaultAbout = aboutCopy.textContent;
+const aboutStorageKey = 'noxens-about-preview-v1';
+try { const savedAbout = localStorage.getItem(aboutStorageKey); if (savedAbout) aboutCopy.textContent = savedAbout; } catch (_) {}
+$('#edit-about').addEventListener('click', () => {
+  aboutInput.value = aboutCopy.textContent;
+  aboutEditor.classList.toggle('open');
+});
+$('#save-about').addEventListener('click', () => {
+  const value = aboutInput.value.trim();
+  if (!value) { alert('Please enter some About Me text first.'); return; }
+  aboutCopy.textContent = value;
+  try { localStorage.setItem(aboutStorageKey, value); } catch (_) {}
+  aboutEditor.classList.remove('open');
+});
+$('#reset-about').addEventListener('click', () => {
+  aboutCopy.textContent = defaultAbout;
+  aboutInput.value = defaultAbout;
+  try { localStorage.removeItem(aboutStorageKey); } catch (_) {}
+});
+$('#copy-about').addEventListener('click', async () => {
+  const value = aboutCopy.textContent;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+    else { aboutInput.value = value; aboutInput.style.display = 'block'; aboutInput.focus(); aboutInput.select(); document.execCommand('copy'); aboutInput.style.display = ''; }
+    $('#copy-about').textContent = 'COPIED!';
+    setTimeout(() => $('#copy-about').textContent = 'COPY TEXT', 1600);
+  } catch (_) { aboutInput.value = value; aboutEditor.classList.add('open'); aboutInput.focus(); aboutInput.select(); }
+});
 
+// Profile image: upload a local preview here. To publish it for everyone, replace
+// images/pfp.jpg in your GitHub repository with the same image and commit the change.
+const avatarImage = $('#avatar');
+const pfpPicker = $('#pfp-file');
+const savedPfpKey = 'noxens-pfp-preview-v1';
+try { const saved = localStorage.getItem(savedPfpKey); if (saved) avatarImage.src = saved; } catch (_) {}
+$('#change-pfp').addEventListener('click', () => pfpPicker.click());
+$('#reset-pfp').addEventListener('click', () => {
+  try { localStorage.removeItem(savedPfpKey); } catch (_) {}
+  avatarImage.src = 'images/pfp.jpg';
+  pfpPicker.value = '';
+});
+pfpPicker.addEventListener('change', () => {
+  const file = pfpPicker.files && pfpPicker.files[0];
+  if (!file || !file.type.startsWith('image/')) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    avatarImage.src = reader.result;
+    try { localStorage.setItem(savedPfpKey, reader.result); }
+    catch (_) { alert('Preview loaded, but this image is too large to save in this browser. Replace images/pfp.jpg in GitHub to publish it.'); }
+  };
+  reader.readAsDataURL(file);
+});
+
+// Gentle scroll reveals
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -212,24 +192,22 @@ const revealObserver = new IntersectionObserver(entries => {
     }
   });
 }, {threshold:.12});
-
 document.querySelectorAll('.rv').forEach(el => revealObserver.observe(el));
 
+// Animated full-screen spectrum bubble, pointer response and click ripples
 const specCanvas = $('#spec'), dustCanvas = $('#dust');
 const specCtx = specCanvas.getContext('2d'), dustCtx = dustCanvas.getContext('2d');
 const stage = $('.stage'), pfp = $('#pfp'), hero = $('#hero');
 const ambience = document.querySelectorAll('.amb');
-
 let width = innerWidth, height = innerHeight, dpr = 1;
-let pointer = {x:innerWidth*.5,y:innerHeight*.5}, aim = {x:0,y:0};
-let energy = .25, phase = 0, last = 0, ripples = [], dots = [];
+let pointer = {x:innerWidth*.5,y:innerHeight*.5};
+let energy = .25, phase = 0, last = 0, dots = [], particles = [];
 let tilt = {x:0,y:0}, dragging = false, dragOrigin = null;
+const ripples = [];
 
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, 2);
-  width = innerWidth;
-  height = innerHeight;
-
+  width = innerWidth; height = innerHeight;
   [specCanvas,dustCanvas].forEach(canvas => {
     canvas.width = Math.round(width*dpr);
     canvas.height = Math.round(height*dpr);
@@ -237,283 +215,172 @@ function resize() {
     canvas.style.height = height+'px';
     canvas.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
   });
-
   dots = Array.from({length:Math.min(180,Math.floor(width*height/6500))},()=>({
-    x:Math.random()*width,
-    y:Math.random()*height,
-    z:.2+Math.random()*.8,
-    r:.4+Math.random()*1.4
+    x:Math.random()*width,y:Math.random()*height,z:.2+Math.random()*.8,r:.4+Math.random()*1.4
   }));
 }
-
 function setPointer(x,y) {
   const dx=x-pointer.x, dy=y-pointer.y;
   pointer={x,y};
   energy=Math.min(1,energy+Math.min(.35,Math.hypot(dx,dy)/500));
 }
-
-window.addEventListener('pointermove',e=>{
-  setPointer(e.clientX,e.clientY);
-  const b=stage.getBoundingClientRect();
-  aim.x=Math.max(-1,Math.min(1,((e.clientX-b.left)/b.width*2-1)*1.5));
-  aim.y=Math.max(-1,Math.min(1,((e.clientY-b.top)/b.height*2-1)*1.5));
-},{passive:true});
-
-window.addEventListener('pointerdown',e=>{
-  setPointer(e.clientX,e.clientY);
-  ripples.push({x:e.clientX,y:e.clientY,t:0});
-},{passive:true});
-
-window.addEventListener('pointerup',()=>{
-  dragging=false;
-  pfp.classList.remove('grabbed');
-});
-
-window.addEventListener('blur',()=>{
-  dragging=false;
-  pfp.classList.remove('grabbed');
-});
-
+window.addEventListener('pointerup',()=>{dragging=false;pfp.classList.remove('grabbed');});
+window.addEventListener('blur',()=>{dragging=false;pfp.classList.remove('grabbed');});
 pfp.addEventListener('pointerdown',e=>{
-  dragging=true;
-  dragOrigin={x:e.clientX,y:e.clientY};
+  dragging=true;dragOrigin={x:e.clientX,y:e.clientY};
   pfp.classList.add('grabbed');
 });
-
 pfp.addEventListener('pointermove',e=>{
   if(!dragging||!dragOrigin)return;
   const dx=e.clientX-dragOrigin.x,dy=e.clientY-dragOrigin.y;
   tilt.x=Math.max(-1,Math.min(1,dx/100));
   tilt.y=Math.max(-1,Math.min(1,dy/100));
 });
-
 pfp.addEventListener('click',()=>{
   energy=1;
   ripples.push({x:pointer.x,y:pointer.y,t:0});
 });
-
 function drawDust(t) {
   dustCtx.clearRect(0,0,width,height);
-
   for(const p of dots) {
     const y=(p.y-t*.008*p.z+height*2)%height;
     dustCtx.fillStyle=`rgba(255,255,255,${.10+p.z*.32})`;
-    dustCtx.beginPath();
-    dustCtx.arc(p.x+Math.sin(t/2600+p.y)*8,y,p.r*p.z,0,TAU);
-    dustCtx.fill();
+    dustCtx.beginPath();dustCtx.arc(p.x+Math.sin(t/2600+p.y)*8,y,p.r*p.z,0,TAU);dustCtx.fill();
   }
 }
-
 function drawSpectrum(dt) {
-  energy += (.18-energy)*dt*.3;
-  phase += dt*(.8+energy*2.5);
+  // Autonomous, full-screen VR spectrance: a moving spectral tunnel and wireframe horizon.
+  // It is deliberately independent of the cursor.
+  energy += (.30-energy)*dt*.18;
+  phase += dt*.72;
+  const cx=width*.5, cy=height*.48;
   specCtx.clearRect(0,0,width,height);
-
-  const cx=pointer.x,cy=pointer.y;
-  const base=Math.min(100,Math.max(58,Math.min(width,height)*.085));
-  const gradient=specCtx.createConicGradient(phase*.45,cx,cy);
-
-  ['#ffffff','#e8e8e8','#ffffff','#cfcfcf','#ffffff','#f5f5f5','#ffffff']
-    .forEach((c,i)=>gradient.addColorStop(i/6,c));
-
+  specCtx.save();
   specCtx.globalCompositeOperation='lighter';
+  const maxR=Math.hypot(width,height)*.72;
+  const pulse=1+Math.sin(phase*1.4)*.035;
+  const halo=specCtx.createRadialGradient(cx,cy,10,cx,cy,maxR*.85);
+  halo.addColorStop(0,'rgba(255,255,255,.045)');
+  halo.addColorStop(.32,'rgba(220,230,255,.025)');
+  halo.addColorStop(1,'rgba(255,255,255,0)');
+  specCtx.fillStyle=halo;specCtx.fillRect(0,0,width,height);
 
-  for(let k=0;k<4;k++){
+  // Deep concentric portal rings receding into the scene.
+  for(let layer=0;layer<22;layer++){
+    const z=((layer/22+phase*.095)%1);
+    const perspective=.12+z*z*1.55;
+    const rx=Math.min(width,height)*.12*perspective*pulse;
+    const ry=rx*(.48+Math.sin(phase*.3)*.025);
     specCtx.beginPath();
-
-    for(let i=0;i<=144;i++){
-      const a=i/144*TAU;
-      const pulse=Math.sin(a*(4+k)+phase*(k%2?1.2:-1.4))*base*(.07+energy*.13);
-      const ripple=Math.sin(a*9-phase*2)*base*.045;
-      const r=base+k*2+pulse+ripple;
-      specCtx[i?'lineTo':'moveTo'](cx+Math.cos(a)*r,cy+Math.sin(a)*r);
-    }
-
-    specCtx.closePath();
-    specCtx.strokeStyle=gradient;
-    specCtx.globalAlpha=.08+energy*.12;
-    specCtx.lineWidth=9;
-    specCtx.stroke();
-    specCtx.globalAlpha=.45+energy*.45;
-    specCtx.lineWidth=1.5;
-    specCtx.stroke();
-  }
-
-  for(let i=0;i<44;i++){
-    const a=phase*.45+i/44*TAU;
-    const r=base+Math.sin(phase*2+i)*base*.12;
-    specCtx.fillStyle='#ffffff';
-    specCtx.globalAlpha=.35+energy*.55;
-    specCtx.beginPath();
-    specCtx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,1.1+energy*1.8,0,TAU);
-    specCtx.fill();
-  }
-
-  ripples=ripples.filter(q=>{
-    q.t+=dt;
-    return q.t<1.15;
-  });
-
-  for(const q of ripples){
-    specCtx.globalAlpha=(1-q.t/1.15)*.75;
-    specCtx.lineWidth=2.5*(1-q.t/1.15);
-    specCtx.beginPath();
-    specCtx.arc(q.x,q.y,base+q.t*base*1.4,0,TAU);
-    specCtx.strokeStyle=gradient;
+    specCtx.ellipse(cx,cy,rx,ry,0,0,TAU);
+    specCtx.strokeStyle=layer%3===0?'rgba(255,255,255,.34)':'rgba(210,220,240,.13)';
+    specCtx.lineWidth=layer%3===0?1.35:0.7;
+    specCtx.globalAlpha=.2+z*.55;
     specCtx.stroke();
   }
 
-  const glow=specCtx.createRadialGradient(cx,cy,base*.5,cx,cy,base*1.7);
-  glow.addColorStop(0,'rgba(255,255,255,0)');
-  glow.addColorStop(.6,`rgba(255,255,255,${.055+energy*.10})`);
-  glow.addColorStop(1,'rgba(255,255,255,0)');
-  specCtx.globalAlpha=1;
-  specCtx.fillStyle=glow;
-  specCtx.beginPath();
-  specCtx.arc(cx,cy,base*1.7,0,TAU);
-  specCtx.fill();
-  specCtx.globalCompositeOperation='source-over';
+  // Radial energy filaments, flowing toward the viewer like a VR tunnel.
+  for(let ray=0;ray<96;ray++){
+    const angle=ray/96*TAU+phase*.018;
+    const inner=18+((ray%7)*2);
+    const outer=maxR*(.65+.16*Math.sin(phase*.55+ray*.7));
+    const wobble=Math.sin(phase*1.8+ray*.31)*18;
+    specCtx.beginPath();
+    specCtx.moveTo(cx+Math.cos(angle)*inner,cy+Math.sin(angle)*inner*.55);
+    specCtx.quadraticCurveTo(cx+Math.cos(angle+.07)*outer*.52+wobble,cy+Math.sin(angle+.07)*outer*.30, cx+Math.cos(angle)*outer,cy+Math.sin(angle)*outer*.55);
+    specCtx.strokeStyle=ray%4===0?'rgba(255,255,255,.42)':'rgba(200,210,230,.12)';
+    specCtx.lineWidth=ray%4===0?1.1:.55;
+    specCtx.globalAlpha=.18+.16*(.5+.5*Math.sin(phase*2+ray));
+    specCtx.stroke();
+  }
+
+  // Perspective grid floor, with animated scanlines moving toward the horizon.
+  const horizon=cy+height*.12;
+  for(let line=0;line<24;line++){
+    const f=((line/24+phase*.13)%1);
+    const y=horizon+Math.pow(f,2.1)*height*.72;
+    specCtx.beginPath();specCtx.moveTo(0,y);specCtx.lineTo(width,y);
+    specCtx.strokeStyle='rgba(255,255,255,.13)';specCtx.lineWidth=.7;specCtx.globalAlpha=.12+f*.28;specCtx.stroke();
+  }
+  for(let col=-16;col<=16;col++){
+    specCtx.beginPath();specCtx.moveTo(cx+col*3,horizon);specCtx.lineTo(cx+col*width*.075,height);
+    specCtx.strokeStyle='rgba(255,255,255,.12)';specCtx.lineWidth=.65;specCtx.globalAlpha=.22;specCtx.stroke();
+  }
+
+  // Bright central portal bloom and drifting glints.
+  const core=specCtx.createRadialGradient(cx,cy,0,cx,cy,Math.min(width,height)*.23);
+  core.addColorStop(0,'rgba(255,255,255,.13)');core.addColorStop(.25,'rgba(235,240,255,.055)');core.addColorStop(1,'rgba(255,255,255,0)');
+  specCtx.globalAlpha=1;specCtx.fillStyle=core;specCtx.fillRect(0,0,width,height);
+  for(let i=0;i<90;i++){
+    const a=i*2.399+phase*.14;
+    const radius=((i*37+phase*80)%(maxR*.75));
+    const x=cx+Math.cos(a)*radius;
+    const y=cy+Math.sin(a)*radius*.56;
+    specCtx.globalAlpha=.16+.4*(.5+.5*Math.sin(phase*2+i));
+    specCtx.fillStyle='#fff';specCtx.beginPath();specCtx.arc(x,y,.5+(i%4)*.35,0,TAU);specCtx.fill();
+  }
+  specCtx.restore();
 }
-
 function animate(t) {
-  const dt=Math.min((t-last)/1000,.04)||.016;
-  last=t;
-
-  drawDust(t);
-  drawSpectrum(dt);
-
-  if(!dragging){
-    tilt.x+=(aim.x*.18-tilt.x)*.055;
-    tilt.y+=(aim.y*.18-tilt.y)*.055;
-  }
-
-  pfp.style.transform=`rotateX(${-tilt.y*17}deg) rotateY(${tilt.x*17}deg)`;
-  pfp.style.setProperty('--gx',(50+tilt.x*30)+'%');
-  pfp.style.setProperty('--gy',(35+tilt.y*30)+'%');
-
+  const dt=Math.min((t-last)/1000,.04)||.016;last=t;
+  drawDust(t);drawSpectrum(dt);
+  if(!dragging){ tilt.x*=.96; tilt.y*=.96; }
+  pfp.style.transform=`rotateX(${-tilt.y*10}deg) rotateY(${tilt.x*10}deg)`;
   if(!calm){
     ambience.forEach(el=>el.style.transform=`translate3d(0,${scrollY*Number(el.dataset.depth)}px,0)`);
     const scroll=Math.min(scrollY,innerHeight);
     hero.style.transform=`translate3d(0,${scroll*.16}px,0)`;
     hero.style.opacity=1-scroll/innerHeight*.85;
   }
-
   requestAnimationFrame(animate);
 }
-
 addEventListener('resize',resize,{passive:true});
-resize();
-requestAnimationFrame(animate);
+resize();requestAnimationFrame(animate);
 
 // Music search: iTunes public search endpoint (no API key / no YouTube ID).
 const form=$('#form'), queryInput=$('#q'), statusBox=$('#status'), list=$('#list'), preview=$('#preview');
 let currentAudio=null, searchController=null;
-
-function ytSearchUrl(term) {
-  return 'https://www.youtube.com/results?search_query='+encodeURIComponent(term);
-}
-
-function makeTrack(track,term) {
-  const card=document.createElement('article');
-  card.className='track';
-
-  const art=document.createElement('img');
-  art.src=track.artworkUrl100||'';
-  art.alt='';
-  art.loading='lazy';
-
-  const meta=document.createElement('div');
-  meta.className='meta';
-
-  const title=document.createElement('b');
-  title.textContent=track.trackName||'Unknown track';
-
-  const artist=document.createElement('small');
-  artist.textContent=(track.artistName||'Unknown artist')+(track.collectionName?' · '+track.collectionName:'');
-
+function ytSearchUrl(term){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(term);}
+function makeTrack(track,term){
+  const card=document.createElement('article');card.className='track';
+  const art=document.createElement('img');art.src=track.artworkUrl100||'';art.alt='';art.loading='lazy';
+  const meta=document.createElement('div');meta.className='meta';
+  const title=document.createElement('b');title.textContent=track.trackName||'Unknown track';
+  const artist=document.createElement('small');artist.textContent=(track.artistName||'Unknown artist')+(track.collectionName?' · '+track.collectionName:'');
   meta.append(title,artist);
-
-  const actions=document.createElement('div');
-  actions.className='actions';
-
+  const actions=document.createElement('div');actions.className='actions';
   if(track.previewUrl){
-    const play=document.createElement('button');
-    play.type='button';
-    play.textContent='Play preview';
-
+    const play=document.createElement('button');play.type='button';play.textContent='Play preview';
     play.addEventListener('click',()=>{
-      if(currentAudio){
-        currentAudio.pause();
-        currentAudio=null;
-      }
-
+      if(currentAudio){currentAudio.pause();currentAudio=null;}
       preview.replaceChildren();
-
-      const audio=document.createElement('audio');
-      audio.controls=true;
-      audio.autoplay=true;
-      audio.src=track.previewUrl;
-
-      preview.append(audio);
-      currentAudio=audio;
+      const audio=document.createElement('audio');audio.controls=true;audio.autoplay=true;audio.src=track.previewUrl;
+      preview.append(audio);currentAudio=audio;
       statusBox.textContent='Playing the available preview. Use “YouTube” to find the full song.';
     });
-
     actions.append(play);
   }
-
-  const yt=document.createElement('a');
-  yt.className='btn yt';
-  yt.href=ytSearchUrl((track.trackName||term)+' '+(track.artistName||''));
-  yt.target='_blank';
-  yt.rel='noopener';
-  yt.textContent='YouTube';
-
-  actions.append(yt);
-  card.append(art,meta,actions);
-  return card;
+  const yt=document.createElement('a');yt.className='btn yt';yt.href=ytSearchUrl((track.trackName||term)+' '+(track.artistName||''));yt.target='_blank';yt.rel='noopener';yt.textContent='YouTube';
+  actions.append(yt);card.append(art,meta,actions);return card;
 }
-
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-
-  const term=queryInput.value.trim();
-  if(!term)return;
-
+  const term=queryInput.value.trim();if(!term)return;
   if(searchController)searchController.abort();
   searchController=new AbortController();
-
-  list.replaceChildren();
-  preview.replaceChildren();
-  statusBox.textContent='Searching songs…';
-
+  list.replaceChildren();preview.replaceChildren();statusBox.textContent='Searching songs…';
   try{
     const url='https://itunes.apple.com/search?term='+encodeURIComponent(term)+'&entity=song&limit=15';
     const response=await fetch(url,{signal:searchController.signal});
-
     if(!response.ok)throw new Error('Search service returned '+response.status);
-
     const data=await response.json();
-
-    if(!data.results?.length){
-      statusBox.textContent='No songs found. Try another title or artist.';
-      return;
-    }
-
+    if(!data.results?.length){statusBox.textContent='No songs found. Try another title or artist.';return;}
     data.results.forEach(track=>list.append(makeTrack(track,term)));
     statusBox.textContent=`Found ${data.resultCount} results. Previews play here; YouTube opens the full-song search.`;
   }catch(err){
     if(err.name==='AbortError')return;
-
     statusBox.textContent='Song search is temporarily unavailable. You can still search YouTube directly.';
-
-    const link=document.createElement('a');
-    link.className='btn yt';
-    link.href=ytSearchUrl(term);
-    link.target='_blank';
-    link.rel='noopener';
-    link.textContent='Search YouTube for “'+term+'”';
-    list.append(link);
+    const link=document.createElement('a');link.className='btn yt';link.href=ytSearchUrl(term);link.target='_blank';link.rel='noopener';link.textContent='Search YouTube for “'+term+'”';list.append(link);
   }
 });
 </script>
