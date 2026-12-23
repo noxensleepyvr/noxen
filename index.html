@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My space</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(80% 50% at 15% 0,#2b1e63,transparent 70%),radial-gradient(70% 50% at 95% 45%,#0c3b55,transparent 70%),#05050f;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+:where(.glass){position:relative;z-index:0}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 30%,rgba(14,14,38,.38) 70%,rgba(129,140,248,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -14px 26px -18px rgba(129,140,248,.6),0 32px 60px -26px #000,0 10px 24px -14px #000;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);transition:.3s}
+.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease-out,opacity .8s,translate .8s,scale .2s}
+.reveal{opacity:0;translate:0 32px}.reveal.in{opacity:1;translate:0 0}
+.pop{transition:transform .3s}.tilt:hover>.pop{transform:translateZ(28px)}
+.sweep::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%) 100% 0/300% 100% no-repeat}
+.sweep:hover::after,.sweep:focus-visible::after{animation:sweep .9s}@keyframes sweep{to{background-position:0 0}}
+.sweep:hover::before{border-color:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 44px -10px var(--c),0 32px 60px -26px #000}
+.sweep:active{scale:.97}
+.tap{transition:scale .2s,filter .2s}.tap:hover{filter:brightness(1.12)}.tap:active{scale:.93}
+main,nav{transition:scale 1s cubic-bezier(.2,.8,.2,1),opacity .9s}main{transform-origin:50% 300px}.gate{scale:.84;opacity:0}
+.stage{width:11rem;height:11rem;margin:auto;perspective:700px;animation:bob 5s ease-in-out infinite}@keyframes bob{50%{translate:0 -12px}}
+.orbit{position:relative;height:100%;transform-style:preserve-3d}
+.stage img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#11112a;box-shadow:0 0 50px -4px #818cf8}
+.halo{position:absolute;inset:-35%;background:radial-gradient(closest-side,rgba(129,140,248,.6),rgba(103,232,249,.2) 55%,transparent);transform:translateZ(-120px)}
+.ring{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(#67e8f9,#818cf8,#f9a8d4,#0000 75%,#67e8f9);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));animation:spin 5s linear infinite}
+.ring.far{inset:-26px;animation:orbit 7s linear infinite}@keyframes orbit{from{transform:rotateX(72deg) rotateY(-14deg) rotate(0)}to{transform:rotateX(72deg) rotateY(-14deg) rotate(360deg)}}
+@keyframes spin{to{rotate:360deg}}
+.disc{position:relative;flex:none;width:5.5rem;height:5.5rem}
+#glow{position:absolute;inset:4px;border-radius:50%;background-size:cover;filter:blur(18px) saturate(2)}
+#art{position:relative;width:100%;height:100%;border-radius:50%;border:1px solid rgba(255,255,255,.25);animation:spin 8s linear infinite paused}.playing #art{animation-play-state:running}
+.eq i{width:3px;height:22px;border-radius:2px;background:linear-gradient(#f9a8d4,#67e8f9);transform-origin:bottom;scale:1 .2}
+.playing .eq i{animation:eq .7s ease-in-out infinite alternate}@keyframes eq{to{scale:1 1}}
+input[type=range]{accent-color:#a5b4fc;width:100%}
+:focus-visible{outline:2px solid #7ee7ff;outline-offset:2px}
+@media(pointer:coarse){.glass::before{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="text-slate-100 min-h-screen overflow-x-hidden">
+<canvas id="fx" class="fixed inset-0 w-full h-full pointer-events-none -z-10"></canvas>
+
+<button id="splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-[#05050f]/50 backdrop-blur-xl transition-all duration-700">
+  <img data-avatar alt="" class="w-24 h-24 rounded-full shadow-[0_0_70px_#818cf8]">
+  <span class="text-4xl font-extrabold" data-name></span>
+  <span class="text-slate-300 animate-pulse">Click anywhere to enter</span>
+</button>
+
+<nav class="gate fixed z-40 left-1/2 -translate-x-1/2 w-max glass rounded-full flex items-center gap-1 p-1.5 whitespace-nowrap text-sm font-semibold" style="top:calc(12px + env(safe-area-inset-top))">
+  <a href="#home" aria-label="Home" class="shrink-0"><img data-avatar alt="" class="w-9 h-9 rounded-full ring-1 ring-white/30"></a>
+  <a href="#home" class="px-2 sm:px-3">Home</a>
+  <a href="#music" class="px-2 sm:px-3">Music</a>
+  <a href="#socials" class="px-2 sm:px-3">Socials</a>
+  <a data-link="discord" target="_blank" rel="noopener" class="tap rounded-full bg-gradient-to-b from-indigo-400 to-indigo-600 px-3 sm:px-4 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_0_26px_-4px_#818cf8]"><span class="hidden sm:inline">Join </span>Discord</a>
+</nav>
+
+<main class="gate max-w-xl mx-auto px-4 pt-28 pb-10 space-y-6">
+  <section id="home" data-max="3" class="reveal tilt glass rounded-[2rem] p-6 sm:p-8 text-center z-10">
+    <div class="stage"><div class="orbit"><div class="halo"></div><img data-avatar alt="Profile picture"><div class="ring"></div><div class="ring far"></div></div></div>
+    <h1 class="mt-8 text-5xl font-extrabold tracking-tight break-words" data-name></h1>
+    <p class="mono text-cyan-300" id="handle"></p>
+    <p class="mt-3 text-slate-300 max-w-sm mx-auto" id="bio"></p>
+    <div id="stats" class="grid grid-cols-3 gap-2 mt-5"></div>
+
+    <div id="music" class="relative mt-6 text-left z-30" style="transform:translateZ(1px)">
+      <input id="q" type="search" autocomplete="off" placeholder="Search a song or artist" aria-label="Search music" class="w-full rounded-2xl px-4 py-3 text-base bg-black/30 border border-white/15 shadow-[inset_0_2px_10px_rgba(0,0,0,.5)] outline-none focus:border-cyan-300">
+      <ul id="results" class="hidden absolute z-30 inset-x-0 mt-2 max-h-72 overflow-y-auto rounded-2xl border border-white/15 bg-[#12122b]/95 backdrop-blur-xl shadow-[0_30px_60px_-10px_#000]"></ul>
+    </div>
+    <div id="player" class="glass rounded-3xl p-4 mt-3 text-left">
+      <div class="flex items-center gap-4">
+        <div class="disc"><div id="glow"></div><img id="art" alt="" class="bg-indigo-900"></div>
+        <div class="min-w-0 flex-1">
+          <p id="title" class="font-semibold truncate">Nothing playing</p>
+          <p id="artist" class="text-sm text-slate-400 truncate">Search above to pick a song</p>
+          <a id="store" target="_blank" rel="noopener" class="hidden text-xs text-indigo-300 underline">Full song on Apple Music ↗</a>
+        </div>
+      </div>
+      <input id="seek" type="range" min="0" max="100" value="0" aria-label="Song progress" class="mt-4">
+      <div class="mono flex justify-between text-xs text-slate-400"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+      <div class="flex items-center gap-4 mt-2">
+        <button id="pp" aria-label="Play or pause" class="tap w-12 h-12 shrink-0 rounded-full bg-gradient-to-b from-white to-slate-300 text-slate-900 shadow-[0_4px_0_#475569,0_12px_24px_-6px_#818cf8]">▶</button>
+        <label class="flex-1 flex items-center gap-2 text-xs text-slate-400">Volume<input id="vol" type="range" min="0" max="1" step="0.01"></label>
+        <div class="eq flex gap-[3px] items-end" aria-hidden="true"><i></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.35s"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="socials" class="grid sm:grid-cols-2 gap-3"></section>
+  <footer class="text-center text-sm text-slate-500">© <span id="year"></span> <span data-name></span></footer>
+</main>
+
+<script>
+// ===== EDIT THIS PART =====
+const CONFIG = {
+  name: "Your Name",
+  handle: "@yourhandle",
+  bio: "Just vibing. Good music, good people, late nights.",
+  avatar: "",              // e.g. "me.png" uploaded next to index.html
+  themeSong: "lofi chill", // first-visit song (search words)
+  stats: [["—","server members"],["—","followers"],["—","subscribers"]],
+  links: {
+    discord: "https://discord.com/",
+    tiktok: "https://www.tiktok.com/",
+    youtube: "https://www.youtube.com/",
+    instagram: "https://www.instagram.com/"
+  }
+};
+// ==========================
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const mascot = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#171738"/><path d="M22 82V48a28 28 0 0156 0v34l-9-7-9 7-10-7-10 7-9-7z" fill="#e8eaff"/><circle cx="40" cy="47" r="5" fill="#171738"/><circle cx="60" cy="47" r="5" fill="#171738"/><path d="M42 60q8 7 16 0" stroke="#171738" stroke-width="4" fill="none" stroke-linecap="round"/></svg>');
+$$('[data-name]').forEach(e => e.textContent = CONFIG.name);
+$$('[data-avatar]').forEach(e => e.src = CONFIG.avatar || mascot);
+$$('[data-link]').forEach(e => e.href = CONFIG.links[e.dataset.link]);
+document.title = CONFIG.name;
+$('#handle').textContent = CONFIG.handle;
+$('#bio').textContent = CONFIG.bio;
+$('#year').textContent = new Date().getFullYear();
+
+function el(tag, cls, text){ const e=document.createElement(tag); e.className=cls||''; if(text) e.textContent=text; return e; }
+CONFIG.stats.forEach(([n,l]) => { const d=el('div','tilt glass rounded-2xl py-3 px-1'); d.append(el('b','mono block text-2xl',n), el('span','text-xs text-slate-400',l)); $('#stats').append(d); });
+
+const ICONS = {
+  discord:['Discord','Come hang out','#818cf8','<path d="M7 6c3-1 7-1 10 0 3 3 4 7 4 11-2 2-4 2-5 2l-1-2H9l-1 2c-1 0-3 0-5-2 0-4 1-8 4-11z"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/>'],
+  tiktok:['TikTok','Short clips','#5eead4','<path d="M14 3v12a4 4 0 11-4-4M14 3c0 3 2 5 5 5"/>'],
+  youtube:['YouTube','Videos','#fb7185','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>'],
+  instagram:['Instagram','Photos and stories','#f9a8d4','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8"/>']
+};
+for (const [key,[label,sub,color,path]] of Object.entries(ICONS)) {
+  const a=el('a','reveal tilt sweep glass rounded-3xl p-4 flex items-center gap-3');
+  a.href=CONFIG.links[key]; a.target='_blank'; a.rel='noopener'; a.style.setProperty('--c',color);
+  a.innerHTML=`<svg viewBox="0 0 24 24" class="pop w-8 h-8 shrink-0" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg><span class="pop flex-1"><b class="block">${label}</b><span class="text-sm text-slate-400">${sub}</span></span><span>↗</span>`;
+  $('#socials').append(a);
+}
+
+
+// ===== Music =====
+const audio=new Audio(); let track=null, entered=false, seq=0, timer;
+const store={ get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}} };
+// JSONP: avoids browser blocking and redirect problems with a plain fetch
+function itunes(term, limit){
+  return new Promise((ok,fail)=>{
+    const cb='it'+Date.now()+Math.floor(Math.random()*1e6), s=document.createElement('script');
+    const done=()=>{ clearTimeout(t); s.remove(); window[cb]=()=>{}; };
+    const t=setTimeout(()=>{done();fail()},8000);
+    window[cb]=d=>{done(); ok(d.results.filter(r=>r.previewUrl))};
+    s.onerror=()=>{done();fail()};
+    s.src=`https://itunes.apple.com/search?media=music&entity=song&limit=${limit}&term=${encodeURIComponent(term)}&callback=${cb}`;
+    document.body.append(s);
+  });
+}
+function load(r){
+  track=r; audio.src=r.previewUrl;
+  $('#art').src=r.artworkUrl100.replace('100x100','300x300');
+  $('#title').textContent=r.trackName; $('#artist').textContent=r.artistName;
+  $('#store').href=r.trackViewUrl; $('#store').classList.remove('hidden');
+  $('#seek').value=0; $('#cur').textContent=$('#dur').textContent='0:00';
+  $('#glow').style.backgroundImage='url("'+$('#art').src+'")';
+}
+const play=()=>audio.play().catch(()=>{});
+audio.onplay=audio.onpause=()=>{ $('#player').classList.toggle('playing',!audio.paused); $('#pp').textContent=audio.paused?'▶':'❚❚'; };
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+audio.ontimeupdate=()=>{ if(!audio.duration) return; $('#seek').value=audio.currentTime/audio.duration*100; $('#cur').textContent=mm(audio.currentTime); $('#dur').textContent=mm(audio.duration); };
+$('#seek').oninput=e=>{ if(audio.duration) audio.currentTime=e.target.value/100*audio.duration; };
+$('#pp').onclick=()=>{ if(!track) return $('#q').focus(); audio.paused?play():audio.pause(); };
+audio.volume=$('#vol').value=store.get('vol')??0.5;
+$('#vol').oninput=e=>{ audio.volume=+e.target.value; store.set('vol',audio.volume); };
+
+const saved=store.get('track');
+if(saved) load(saved);
+else if(CONFIG.themeSong) itunes(CONFIG.themeSong,5).then(r=>{ if(!track&&r[0]){ load(r[0]); if(entered) play(); } }).catch(()=>{});
+
+const list=$('#results'), close=()=>list.classList.add('hidden');
+const note=t=>{ list.replaceChildren(el('li','p-4 text-sm text-slate-400',t)); list.classList.remove('hidden'); };
+$('#q').oninput=e=>{
+  clearTimeout(timer); const term=e.target.value.trim(), id=++seq;
+  if(term.length<2) return close();
+  timer=setTimeout(async()=>{
+    note('Searching…');
+    try{
+      const res=await itunes(term,8); if(id!==seq) return;
+      if(!res.length) return note('No songs found. Try another spelling.');
+      list.replaceChildren(...res.map(r=>{
+        const li=el('li'), b=el('button','w-full flex items-center gap-3 p-2 text-left hover:bg-white/10'), img=el('img','w-11 h-11 rounded-lg'), t=el('span','min-w-0');
+        img.src=r.artworkUrl100.replace('100x100','300x300'); img.alt='';
+        t.append(el('b','block truncate text-sm',r.trackName), el('span','block truncate text-xs text-slate-400',r.artistName));
+        b.append(img,t); b.onclick=()=>{ load(r); store.set('track',r); play(); close(); };
+        li.append(b); return li;
+      }));
+    }catch{ if(id===seq) note('Search didn’t load. Check your connection and type again.'); }
+  },350);
+};
+document.addEventListener('click',e=>{ if(!e.target.closest('#q,#results')) close(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+
+// ===== Entry gate =====
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }));
+let warp=0;
+document.body.style.overflow='hidden';
+$('#splash').onclick=()=>{
+  entered=true; if(track) play();
+  if(!calm){ warp=1; motion(); }
+  document.body.style.overflow='';
+  $$('.gate').forEach(e=>e.classList.remove('gate'));
+  $$('.reveal').forEach(e=>io.observe(e));
+  const sp=$('#splash'); sp.classList.add('opacity-0','scale-150','pointer-events-none'); setTimeout(()=>sp.remove(),700);
+};
+
+// ===== 3D tilt: mouse on desktop, motion sensor on phones =====
+const tilts=$$('.tilt');
+const lean=(c,x,y)=>{ const m=+c.dataset.max||8; c.style.setProperty('--ry',x*m+'deg'); c.style.setProperty('--rx',-y*m+'deg'); };
+if(!calm) tilts.forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse') return;
+    if(e.target.closest('input,#player,#results')) return lean(c,0,0); // keep controls still
+    const r=c.getBoundingClientRect(); lean(c,(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);
+  });
+  c.addEventListener('pointerleave',()=>lean(c,0,0));
+});
+let base;
+const orient=e=>{
+  if(e.gamma==null) return;
+  base??={b:e.beta,g:e.gamma};
+  const cl=v=>Math.max(-1,Math.min(1,v/25));
+  tilts.forEach(c=>lean(c,cl(e.gamma-base.g),cl(e.beta-base.b)));
+};
+function motion(){
+  const D=window.DeviceOrientationEvent;
+  if(!D||!matchMedia('(pointer:coarse)').matches) return;
+  const on=()=>addEventListener('deviceorientation',orient);
+  D.requestPermission ? D.requestPermission().then(r=>r==='granted'&&on()).catch(()=>{}) : on();
+}
+
+// ===== 3D bubbles: each sprite is painted once, then only scaled =====
+const cv=$('#fx'), cx=cv.getContext('2d');
+const canvas=n=>{ const c=document.createElement('canvas'); c.width=c.height=n; return [c,c.getContext('2d')]; };
+function bubble(hue){
+  const [c,g]=canvas(512), R=250; g.translate(256,256);
+  const disc=()=>{ g.beginPath(); g.arc(0,0,R,0,7); g.fill(); };
+  const rad=(x,y,r0,stops)=>{ const f=g.createRadialGradient(x,y,r0,0,0,R); stops.forEach(k=>f.addColorStop(...k)); return f; };
+  // rainbow thin film, then masked so it mostly shows at the rim
+  for(let a=0;a<360;a+=3){
+    const t=a*Math.PI/180;
+    g.fillStyle=`hsl(${hue+Math.sin(t*2)*60+Math.sin(t)*50},100%,70%)`;
+    g.beginPath(); g.moveTo(0,0); g.arc(0,0,R,t,t+.07); g.fill();
+  }
+  g.globalCompositeOperation='destination-in';
+  g.fillStyle=rad(0,0,0,[[0,'rgba(0,0,0,.03)'],[.65,'rgba(0,0,0,.08)'],[.88,'rgba(0,0,0,.32)'],[.97,'rgba(0,0,0,.9)'],[1,'transparent']]); disc();
+  g.globalCompositeOperation='source-over';
+  g.fillStyle=rad(-90,-100,20,[[0,'rgba(255,255,255,.12)'],[.6,'rgba(255,255,255,0)'],[.97,'rgba(30,15,90,.3)'],[1,'transparent']]); disc();
+  const glint=(x,y,w,h,a)=>{
+    g.save(); g.translate(x,y); g.rotate(-.7); g.scale(w,h);
+    const f=g.createRadialGradient(0,0,0,0,0,1);
+    f.addColorStop(0,`rgba(255,255,255,${a})`); f.addColorStop(.55,`rgba(255,255,255,${a*.7})`); f.addColorStop(1,'transparent');
+    g.fillStyle=f; g.beginPath(); g.arc(0,0,1,0,7); g.fill(); g.restore();
+  };
+  glint(-105,-130,90,46,.95); glint(-168,-42,20,14,.8); glint(112,140,80,28,.28);
+  g.strokeStyle='rgba(200,240,255,.55)'; g.lineWidth=7; g.lineCap='round'; g.beginPath(); g.arc(0,0,R-24,.35,1.45); g.stroke();
+  return c;
+}
+const shrink=(src,n)=>{ const [c,g]=canvas(n); g.imageSmoothingQuality='high'; g.drawImage(src,0,0,n,n); return c; };
+// per colour: [distant blur, mid soft, sharp foreground]
+const sprites=[200,255,305].map(h=>{ const a=bubble(h), m=shrink(a,128); return [shrink(shrink(m,48),24), shrink(m,72), a]; });
+let W,H,bubbles=[],last=0,slow=0,p={x:-999,y:-999};
+const make=z=>({z,r:7+z*z*55,x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,ph:Math.random()*7,img:sprites[Math.random()*3|0][z<.4?0:z<.68?1:2]});
+function size(){
+  const d=Math.min(devicePixelRatio||1,2), old=W; W=innerWidth; H=innerHeight;
+  cv.width=W*d; cv.height=H*d; cx.setTransform(d,0,0,d,0,0); cx.imageSmoothingQuality='high';
+  if(old!==W){ const n=W<600?18:W<1600?30:44; bubbles=Array.from({length:n},(_,i)=>make((i+Math.random())/n)); }
+  if(calm) draw(0);
+}
+function draw(now){
+  const dt=Math.min((now-last)/1000,.05)||0; last=now;
+  cx.clearRect(0,0,W,H); warp*=Math.pow(.04,dt);
+  const drag=Math.pow(.2,dt);
+  for(const b of bubbles){
+    const dx=b.x-p.x, dy=b.y-p.y, d=Math.hypot(dx,dy)||1, reach=100+b.r*2;
+    if(d<reach){ const f=(1-d/reach)*700*b.z*dt; b.vx+=dx/d*f; b.vy+=dy/d*f; }
+    b.vx*=drag; b.vy*=drag;
+    b.x+=(b.vx+Math.sin(now/1800+b.ph)*10*b.z)*dt; b.y+=(b.vy-10-b.z*34)*dt;
+    if(b.y<-b.r*2){ b.y=H+b.r; b.x=Math.random()*W; b.vx=b.vy=0; }
+    if(b.x<-b.r*2) b.x=W+b.r; else if(b.x>W+b.r*2) b.x=-b.r;
+    const k=1+warp*b.z*1.6, r=b.r*k;
+    
+    cx.globalAlpha=.4+b.z*.55;
+    cx.drawImage(b.img,W/2+(b.x-W/2)*k-r,H/2+(b.y-H/2)*k-r,r*2,r*2);
+  }
+  if(calm) return;
+  slow=dt>.028?slow+1:Math.max(0,slow-1); // shed distant bubbles on slow devices
+  if(slow>90&&bubbles.length>10){ bubbles.splice(0,4); slow=0; }
+  requestAnimationFrame(draw);
+}
+const at=(x,y)=>p={x,y};
+addEventListener('resize',size);
+['pointermove','pointerdown'].forEach(n=>addEventListener(n,e=>at(e.clientX,e.clientY),{passive:true}));
+addEventListener('touchmove',e=>at(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+['pointerup','pointercancel','touchend'].forEach(n=>addEventListener(n,e=>{ if(e.pointerType!=='mouse') at(-999,-999); }));
+document.addEventListener('mouseleave',()=>at(-999,-999));
+size(); if(!calm) requestAnimationFrame(draw);
+</script>
+</body>
+</html>
